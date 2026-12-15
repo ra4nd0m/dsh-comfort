@@ -1,0 +1,13 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="12" width="24" height="4" rx="2" fill="#7CB7FF" fill-opacity="0.45" />
+  <rect x="6" y="19" width="14" height="4" rx="2" fill="url(#dsh-comfort-bar)" />
+  <rect x="23" y="19" width="7" height="4" rx="2" fill="url(#dsh-comfort-bar)" />
+  <circle cx="24" cy="28" r="3" fill="url(#dsh-comfort-bar)" />
+  <path d="M24 26.5V29.5M23.1 27.3C23.3 27 23.6 26.9 24 26.9C24.5 26.9 24.9 27.2 24.9 27.5C24.9 27.9 24.5 28 24 28.2C23.5 28.3 23.1 28.5 23.1 28.8C23.1 29.1 23.5 29.4 24 29.4C24.4 29.4 24.7 29.3 24.9 29" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" />
+  <defs>
+    <linearGradient id="dsh-comfort-bar" x1="6" y1="12" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FB2EE" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+  </defs>
+</svg>

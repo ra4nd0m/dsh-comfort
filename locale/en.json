@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Status bar comfort",
+    "description": "Adds wallet balance, estimated session and turn cost, git branch and DeepSeek off-peak tariff readings to the composer stats row. Settings → Status bar controls which readings appear and toggles compact mode."
+  }
+}
