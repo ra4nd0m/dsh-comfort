@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-comfort",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Wallet, cost, git branch, off-peak pricing readings, and status-bar layout controls for DSH.",
+  "description": "Wallet, cost, git branch, off-peak pricing readings, status-bar controls, and a billing cockpit for DSH.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -28,6 +28,7 @@
       "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
         "@deepseek-ai/dsh-api-workspace-files",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-conversation",

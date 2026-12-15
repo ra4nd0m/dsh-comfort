@@ -1,6 +1,6 @@
 # Status bar comfort
 
-Adds optional readings beside DSH's composer statistics and a **Settings → Status bar** page to control them.
+Adds optional readings beside DSH's composer statistics, a **Settings → Status bar** page to control them, and a **Settings → Billing cockpit** usage ledger.
 
 ## Readings
 
@@ -14,6 +14,22 @@ Adds optional readings beside DSH's composer statistics and a **Settings → Sta
 **Settings → Status bar** turns each reading on or off, switches compact mode, and resets defaults. Preferences are stored in browser `localStorage` for this UI origin. The built-in activity and usage pills continue to follow **Settings → Chat → Performance usage**.
 
 Compact mode shortens cost and tariff readings (amounts without labels, no tariff countdown) and hides the wallet and cost icons.
+
+## Billing cockpit
+
+**Settings → Billing cockpit** scans the token usage recorded in your DSH session logs and shows:
+
+- estimated spend for **this month** or **all time**;
+- a **monthly budget** in USD with a progress bar, remaining/over-budget amount, and an editable target;
+- **cache savings** and **off-peak savings** estimates;
+- uncached-input, cache-read, cache-write, and output token counts;
+- a daily (this month) or monthly (all time) spend chart;
+- a per-model breakdown with replies, tokens, and cost;
+- a display-currency switcher (USD, RUB, CNY, EUR).
+
+The display currency is stored with the other comfort preferences and also changes the session/turn cost pills. Exchange rates come from `open.er-api.com` (fetched in the browser and cached for 12 hours); if the request fails, an offline snapshot is used and labelled as such. The monthly budget is stored in USD regardless of display currency.
+
+The scan uses the existing `session.page` Remote and reads durable `assistant/message` usage. Inherited copies of forked/rewound messages are deduplicated by message id. No prompts, responses, tool arguments, or file contents are displayed. Background auxiliary requests (memory extraction, title generation, and similar) are not in the session logs and are excluded; provider-side retry attempts that never produced an `assistant/message` are also not counted. Token/price estimates are not billing records.
 
 ## Pricing assumptions
 
@@ -32,4 +48,6 @@ Costs are estimates, not billing records. They use the latest known model on a s
 
 - Wallet and pricing are DeepSeek-account specific. Other providers hide the wallet/tariff readings.
 - Branch reads poll; they are not a live filesystem watcher. Click the branch pill to refresh immediately.
+- Billing scans session history in the browser when the page opens and when you press **Refresh**. A long session or many sessions can take a few seconds; a session scan is capped at 80 history pages and reports truncation rather than spinning forever.
+- Per-model and per-day breakdowns use event timestamps and the model recorded on each assistant message. The all-time view still shows the current month's budget progress separately.
 - This is client-only. It adds no model context and does not affect the prompt or KV cache.
